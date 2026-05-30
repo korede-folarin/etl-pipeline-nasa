@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:13
+    container_name: postgres_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks: #joins the network
+      - etlpipeline_network
+networks: # creates the network for the services to communicate
+  etlpipeline_network:
+    external: true
+    name: etlpipeline_b0dfaf_airflow
+volumes:
+  postgres_data:
